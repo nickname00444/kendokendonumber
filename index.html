@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>청송검우회 아이엠 계산기</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+    }
+    h1 {
+      background: #222;
+      color: white;
+      padding: 20px;
+      margin: 0;
+      font-size: 1.8em;
+    }
+    .menu-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 15px;
+    }
+    button {
+      padding: 15px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+    button:active {
+      background: #45a049;
+    }
+    .total {
+      background: #fff;
+      margin: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      font-size: 1.4em;
+    }
+    .highlight {
+      color: #d9534f;
+      font-weight: bold;
+    }
+    .reset-btn {
+      margin-top: 10px;
+      background: #f44336;
+    }
+  </style>
+</head>
+<body>
+  <h1>청송검우회 아이엠 계산기</h1>
+
+  <div class="menu-container" id="menuContainer"></div>
+
+  <div class="total">
+    <p>이번 추가: <span id="lastAdded">0</span> 원</p>
+    <p>총 금액: <span id="totalAmount" class="highlight">0</span> 원</p>
+    <button class="reset-btn" onclick="resetTotal()">전체 초기화</button>
+  </div>
+
+  <script>
+    const menuItems = [
+      { name: "고기듬뿍 김치찌개", price: 15000 },
+      { name: "참지듬뿍 김치찌개", price: 15000 },
+      { name: "얼큰이 해장어묵탕", price: 15000 },
+      { name: "치즈 부대찌개", price: 15000 },
+      { name: "순두부 찌개", price: 15000 },
+      { name: "순살치킨", price: 20000 },
+      { name: "순살양념치킨", price: 25000 },
+      { name: "순살양념반띵치킨", price: 25000 },
+      { name: "마약치즈순살치킨", price: 23000 },
+      { name: "마약치즈감자튀김", price: 15000 },
+      { name: "닭똥집튀김", price: 15000 },
+      { name: "달콤딸기우유화채", price: 15000 },
+      { name: "골뱅이소면", price: 25000 },
+      { name: "황도", price: 10000 },
+      { name: "콘치즈", price: 10000 },
+      { name: "소주", price: 5000 },
+      { name: "맥주", price: 5000 },
+      { name: "음료", price: 2000 }
+    ];
+
+    let total = 0;
+
+    const menuContainer = document.getElementById("menuContainer");
+    const totalAmount = document.getElementById("totalAmount");
+    const lastAdded = document.getElementById("lastAdded");
+
+    menuItems.forEach(item => {
+      const btn = document.createElement("button");
+      btn.innerText = `${item.name} (${item.price.toLocaleString()}원)`;
+      btn.onclick = () => {
+        total += item.price;
+        totalAmount.innerText = total.toLocaleString();
+        lastAdded.innerText = item.price.toLocaleString();
+      };
+      menuContainer.appendChild(btn);
+    });
+
+    function resetTotal() {
+      total = 0;
+      totalAmount.innerText = "0";
+      lastAdded.innerText = "0";
+    }
+  </script>
+</body>
+</html>
